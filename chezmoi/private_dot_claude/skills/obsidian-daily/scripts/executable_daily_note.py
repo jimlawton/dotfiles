@@ -111,8 +111,15 @@ def insert_under(lines: list[str], section: str, entry: str) -> str:
     return f"under '{header}'"
 
 
+def label(url: str) -> str:
+    """The PR's number, with its repository named, since titles repeat across repositories."""
+    m = PR_URL.search(url + ")")
+    repo, number = m.group(1), m.group(2)
+    return f"{repo.split('/', 1)[1]}#{number}"
+
+
 def entry_for(info: dict) -> str:
-    entry = f"\t- {info['url'].rsplit('/', 1)[1]}: "
+    entry = f"\t- {label(info['url'])}: "
     entry += f"[{info['title']}]({info['url']})"
     if info["state"] == "MERGED":
         entry += f" {MERGED}"

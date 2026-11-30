@@ -14,8 +14,10 @@ PR lines look like this, nested one tab under a group line:
 
 ```
 - New
-	- 692: [feat(scripts): XYZA-3839 blah blah blah](https://github.com/jimlawton/foobar/pull/692)
+	- foobar#692: [feat(scripts): XYZA-3839 blah blah blah](https://github.com/jimlawton/foobar/pull/692)
 ```
+
+A PR is labelled with its repository, as `textract#12:` in place of `12:`, since titles repeat across repositories.
 
 A merged PR gets ` ✅` at the end of its line. The title is the PR's own,
 read from GitHub, so it carries no customer names.
