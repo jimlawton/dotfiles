@@ -1,12 +1,5 @@
 require("rexdiff")
 
-local amber = dofile("/opt/homebrew/opt/amber-rex/libexec/amber.lua")
-amber.setup({
-  plugins = {
-    { "snurre/jira-rex", main = "jira-rex", opts = {} },
-  },
-})
-
 local TERM = "com.superlogical.terminal"
 -- The powerline arrow that ends each starship segment. Every prompt line
 -- has one after the directory; command output almost never does.
