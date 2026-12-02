@@ -61,8 +61,6 @@ brew "base64"
 brew "bash"
 # Programmable completion for Bash 3.2
 brew "bash-completion"
-# C library implementing the SSH2 protocol
-brew "libssh2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Secure and free password manager for all of your devices
@@ -97,6 +95,8 @@ brew "cmake"
 brew "coreutils"
 # Tool for interacting with remote images and registries
 brew "crane"
+# C library implementing the SSH2 protocol
+brew "libssh2"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Modern diagram scripting language that turns text to diagrams
@@ -521,7 +521,7 @@ brew "kbrdn1/tap/gwm", trusted: true
 brew "kitlangton/tap/ghui", trusted: true
 # Desktop-inspired terminal diff viewer for agent-authored changesets
 brew "modem-dev/tap/hunk", trusted: true
-# Terminal widgets showing real operational data
+# Terminal mission control for software factories: agents, PRs, CI, deploys
 brew "stealth-factory/tap/opscope", trusted: true
 # Cargo subcommand for LLVM source-based code coverage (-C instrument-coverage)
 brew "taiki-e/tap/cargo-llvm-cov", trusted: true
@@ -567,27 +567,49 @@ cask "drawio"
 cask "dropbox"
 # Web browser
 cask "firefox"
+# Anonymous Pro with Powerline status line symbols
 cask "font-anonymice-powerline"
+# Consolas with Powerline status line symbols
 cask "font-consolas-for-powerline"
+# DejaVu Sans Mono with Powerline status line symbols
 cask "font-dejavu-sans-mono-for-powerline"
+# Droid Sans Mono with Powerline status line symbols
 cask "font-droid-sans-mono-for-powerline"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Fira Mono with Powerline status line symbols
 cask "font-fira-mono-for-powerline"
+# Inconsolata-dz with Powerline status line symbols
 cask "font-inconsolata-dz-for-powerline"
+# Inconsolata with Powerline status line symbols
 cask "font-inconsolata-for-powerline"
+# Inconsolata Bold with Powerline status line symbols
 cask "font-inconsolata-for-powerline-bold"
+# Inconsolata-g with Powerline status line symbols
 cask "font-inconsolata-g-for-powerline"
+# Monospaced typeface with mathematical symbols for scientific computing
 cask "font-juliamono"
+# Literation Mono with Powerline status line symbols
 cask "font-liberation-mono-for-powerline"
+# Menlo with Powerline status line symbols
 cask "font-menlo-for-powerline"
+# Meslo with Powerline status line symbols
 cask "font-meslo-for-powerline"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Monospaced monofur typeface with Powerline status line symbols
 cask "font-monofur-for-powerline"
+# Noto Mono with Powerline status line symbols
 cask "font-noto-mono-for-powerline"
+# Font of status line separators and symbols for Powerline
 cask "font-powerline-symbols"
+# Roboto Mono with Powerline status line symbols
 cask "font-roboto-mono-for-powerline"
+# SF Mono with Powerline status line symbols
 cask "font-sf-mono-for-powerline"
+# Source Code Pro with Powerline status line symbols
 cask "font-source-code-pro-for-powerline"
+# Ubuntu Mono with Powerline status line symbols
 cask "font-ubuntu-mono-derivative-powerline"
 # Git client
 cask "fork"
