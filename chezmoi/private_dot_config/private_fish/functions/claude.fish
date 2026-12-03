@@ -1,10 +1,10 @@
 function claude --wraps=claude --description 'Run claude with AI_PROXY and restore /rename title'
-    for i in (seq (count $argv))
-        if test "$argv[$i]" = "--resume" -o "$argv[$i]" = "-r"
-            set -l next_idx (math $i + 1)
-            if test $next_idx -le (count $argv)
-                set -l sid "$argv[$next_idx]"
-                set -l title (python3 -c '
+    set -l i (contains -i -- --resume $argv; or contains -i -- -r $argv)
+    if test -n "$i"
+        set -l next_idx (math $i + 1)
+        if test $next_idx -le (count $argv)
+            set -l sid "$argv[$next_idx]"
+            set -l title (python3 -c '
 import glob, json, os, sys
 sid = sys.argv[1]
 for p in glob.glob(os.path.expanduser(f"~/.claude/projects/*/{sid}.jsonl")):
@@ -23,14 +23,12 @@ for p in glob.glob(os.path.expanduser(f"~/.claude/projects/*/{sid}.jsonl")):
         print(title)
         break
 ' "$sid" 2>/dev/null)
-                if test -n "$title"
-                    printf '\033]0;%s\007' "$title"
-                    if set -q REX_SESSION
-                        rex api call session.set_label -d "{\"session_id\":\"$REX_SESSION\",\"label\":\"$title\"}" >/dev/null 2>&1
-                    end
+            if test -n "$title"
+                printf '\033]0;%s\007' "$title"
+                if set -q REX_SESSION
+                    rex api call session.set_label -d "{\"session_id\":\"$REX_SESSION\",\"label\":\"$title\"}" >/dev/null 2>&1
                 end
             end
-            break
         end
     end
 
@@ -40,4 +38,3 @@ for p in glob.glob(os.path.expanduser(f"~/.claude/projects/*/{sid}.jsonl")):
         command claude $argv
     end
 end
-
