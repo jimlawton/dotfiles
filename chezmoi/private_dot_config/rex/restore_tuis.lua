@@ -97,5 +97,5 @@ local function restore_active_tuis()
   end
 end
 
-rex.after(2000, restore_active_tuis)
+rex.after(2, restore_active_tuis)
 
