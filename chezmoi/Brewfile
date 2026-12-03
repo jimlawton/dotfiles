@@ -6,7 +6,6 @@ tap "illegalstudio/tap"
 tap "kbrdn1/tap"
 tap "kitlangton/tap"
 tap "modem-dev/tap"
-tap "rednafi/rexdiff", "https://github.com/rednafi/rexdiff", trusted: true
 tap "romkatv/powerlevel10k", trusted: true
 tap "stealth-factory/tap"
 tap "taiki-e/tap"
@@ -509,12 +508,6 @@ brew "zlib"
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Start, stop and restart project workspaces in Rex
-brew "agarun/tap/rex-workspaces", trusted: true
-# Save Rex sessions and recreate them after the Rex server stops
-brew "cemcatik/tap/rexurrect", trusted: true
-# Reopen agent conversations in restored Rex panes and return worker results
-brew "entwining/tap/rexume", trusted: true
 # git worktree manager: TUI + CLI, native libgit2, per-repo bootstrap
 brew "kbrdn1/tap/gwm", trusted: true
 # Terminal UI for GitHub pull requests
@@ -655,8 +648,6 @@ cask "pocket-casts"
 cask "rectangle"
 # Menu bar dashboard for GitHub repository health
 cask "repobar"
-# Review the changes of a coding agent in Rex
-cask "rednafi/rexdiff/rexdiff"
 # Team communication and collaboration software
 cask "slack"
 # Open-source BitTorrent client
