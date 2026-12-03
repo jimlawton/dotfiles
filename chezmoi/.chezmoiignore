@@ -8,3 +8,8 @@ Brewfile.work
 {{- if ne .chezmoi.hostname "mbp" }}
 .config/fish/functions/claude.fish
 {{- end }}
+
+# launchd agents are macOS-only.
+{{- if ne .chezmoi.os "darwin" }}
+Library
+{{- end }}

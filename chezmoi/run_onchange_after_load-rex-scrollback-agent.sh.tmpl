@@ -1,0 +1,8 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Reload the scrollback saver whenever its plist changes.
+# plist hash: {{ include "private_Library/LaunchAgents/local.rex-scrollback.plist.tmpl" | sha256sum }}
+plist="$HOME/Library/LaunchAgents/local.rex-scrollback.plist"
+launchctl bootout "gui/$(id -u)/local.rex-scrollback" 2>/dev/null
+launchctl bootstrap "gui/$(id -u)" "$plist"
+{{ end -}}

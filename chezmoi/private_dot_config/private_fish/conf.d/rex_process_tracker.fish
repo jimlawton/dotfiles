@@ -29,6 +29,38 @@ end
 
 set -gx REX_AGENT_RESTORE_SHELL_TOKEN "$fish_pid-"(random)(random)"-"(date +%s)
 
+# ---------------------------------------------------------------------------
+# 1b. Scrollback replay
+# ---------------------------------------------------------------------------
+# ~/.config/rex/save_scrollback.sh saves each pane's scrollback under
+# rex-scrollback/<server instance>/<session>/<block>.vt. A file under any
+# instance but the running server's was saved before a restart: print it,
+# once, before the first prompt and before any command is restarted below.
+function _rex_scrollback_replay -a block_uuid state_base
+    set -l saved $state_base/rex-scrollback/*/*/$block_uuid.vt
+    test (count $saved) -gt 0; or return 0
+    set -l inst (rex api call server.status 2>/dev/null | string match -rg '"instance_id":"([^"]+)"')
+    test -n "$inst"; or return 0
+
+    set -l claimed
+    for f in $saved
+        string match -q -- "*/rex-scrollback/$inst/*" $f; and continue
+        # The rename claims the file, so it can never print in two shells.
+        command mv -- $f "$f.claimed-$fish_pid" 2>/dev/null
+        and set -a claimed "$f.claimed-$fish_pid"
+    end
+    test (count $claimed) -gt 0; or return 0
+
+    # Normally one; after several restarts in a row, the newest wins.
+    command cat -- (command ls -t -- $claimed)[1]
+    command rm -f -- $claimed
+end
+
+if test "$_rex_agent_nested" = 0
+    _rex_scrollback_replay $_block_uuid $_state_base
+end
+functions -e _rex_scrollback_replay
+
 function _rex_agent_killed -a code
     test "$code" = 129 -o "$code" = 137 -o "$code" = 143
 end
