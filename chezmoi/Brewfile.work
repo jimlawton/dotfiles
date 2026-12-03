@@ -1,6 +1,6 @@
 tap "agarun/tap", trusted: true
 tap "atlassian/acli"
-tap "cemcatik/tap"
+tap "deepanshumishraa/tap"
 tap "dutchcoders/cloudman"
 tap "entwining/tap"
 tap "fluxcd/tap"
@@ -11,7 +11,7 @@ tap "kitlangton/tap"
 tap "messense/macos-cross-toolchains"
 tap "modem-dev/tap"
 tap "oven-sh/bun"
-tap "rednafi/rexdiff", "https://github.com/rednafi/rexdiff", trusted: true
+tap "pattont/rex-agent-restore", "https://github.com/pattont/RexAgentRestore"
 tap "stealth-factory/tap"
 tap "taiki-e/tap"
 tap "terraform-linters/tap"
@@ -34,8 +34,6 @@ brew "aoe"
 brew "xz"
 # Collection of portable C++ source libraries
 brew "boost"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Library for command-line editing
 brew "readline"
 # Formatter/translator for text files to numerous formats
@@ -138,6 +136,8 @@ brew "docker-compose"
 brew "docker-credential-helper"
 # Docker Credential Helper for Amazon ECR
 brew "docker-credential-helper-ecr"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Text processing system for reStructuredText
 brew "docutils"
 # Convert text between DOS, UNIX, and Mac formats
@@ -288,6 +288,8 @@ brew "jupyterlab"
 brew "just"
 # Kubernetes CLI To Manage Your Clusters In Style!
 brew "k9s"
+# Kubernetes command-line interface
+brew "kubernetes-cli"
 # Template-free customization of Kubernetes YAML manifests
 brew "kustomize"
 # Simple terminal UI for git commands
@@ -520,12 +522,10 @@ brew "zlib"
 brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Start, stop and restart project workspaces in Rex
-brew "agarun/tap/rex-workspaces", trusted: true
 # Software to interact with Atlassian Cloud from the terminal
 brew "atlassian/acli/acli", trusted: true
-# Save Rex sessions and recreate them after the Rex server stops
-brew "cemcatik/tap/rexurrect", trusted: true
+# Read PDFs, markdown files and web articles in the terminal, and review diffs
+brew "deepanshumishraa/tap/leaf", trusted: true
 # Terminal user interface for managing Amazon EC2 instances
 brew "dutchcoders/cloudman/cloudman", trusted: true
 # Reopen agent conversations in restored Rex panes and return worker results
@@ -546,7 +546,9 @@ brew "messense/macos-cross-toolchains/x86_64-unknown-linux-gnu", trusted: true
 brew "modem-dev/tap/hunk", trusted: true
 # Incredibly fast JavaScript runtime, bundler, transpiler and package manager - all in one.
 brew "oven-sh/bun/bun", trusted: true
-# Terminal widgets showing real operational data
+# Resume coding agent chats (Codex, OpenCode, Gemini CLI, ...) after Rex restarts
+brew "pattont/rex-agent-restore/rex-agent-restore"
+# Terminal mission control for software factories: agents, PRs, CI, deploys
 brew "stealth-factory/tap/opscope", trusted: true
 # Cargo subcommand for LLVM source-based code coverage (-C instrument-coverage)
 brew "taiki-e/tap/cargo-llvm-cov", trusted: true
@@ -566,7 +568,7 @@ cask "azure-cli"
 cask "bartender"
 # Compare files and folders
 cask "beyond-compare"
-# Desktop password and login vault
+# Open source desktop password manager with encrypted vault and autofilling
 cask "bitwarden"
 # Open source, extensible AI agent that goes beyond code suggestions
 cask "block-goose"
@@ -592,27 +594,49 @@ cask "doll"
 cask "drawio"
 # Web browser
 cask "firefox"
+# Anonymous Pro with Powerline status line symbols
 cask "font-anonymice-powerline"
+# Consolas with Powerline status line symbols
 cask "font-consolas-for-powerline"
+# DejaVu Sans Mono with Powerline status line symbols
 cask "font-dejavu-sans-mono-for-powerline"
+# Droid Sans Mono with Powerline status line symbols
 cask "font-droid-sans-mono-for-powerline"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
+# Fira Mono with Powerline status line symbols
 cask "font-fira-mono-for-powerline"
+# Inconsolata-dz with Powerline status line symbols
 cask "font-inconsolata-dz-for-powerline"
+# Inconsolata with Powerline status line symbols
 cask "font-inconsolata-for-powerline"
+# Inconsolata Bold with Powerline status line symbols
 cask "font-inconsolata-for-powerline-bold"
+# Inconsolata-g with Powerline status line symbols
 cask "font-inconsolata-g-for-powerline"
+# Monospaced typeface with mathematical symbols for scientific computing
 cask "font-juliamono"
+# Literation Mono with Powerline status line symbols
 cask "font-liberation-mono-for-powerline"
+# Menlo with Powerline status line symbols
 cask "font-menlo-for-powerline"
+# Meslo with Powerline status line symbols
 cask "font-meslo-for-powerline"
+# Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
+# Monospaced monofur typeface with Powerline status line symbols
 cask "font-monofur-for-powerline"
+# Noto Mono with Powerline status line symbols
 cask "font-noto-mono-for-powerline"
+# Font of status line separators and symbols for Powerline
 cask "font-powerline-symbols"
+# Roboto Mono with Powerline status line symbols
 cask "font-roboto-mono-for-powerline"
+# SF Mono with Powerline status line symbols
 cask "font-sf-mono-for-powerline"
+# Source Code Pro with Powerline status line symbols
 cask "font-source-code-pro-for-powerline"
+# Ubuntu Mono with Powerline status line symbols
 cask "font-ubuntu-mono-derivative-powerline"
 # Git client
 cask "fork"
@@ -656,8 +680,8 @@ cask "realvnc-connect-viewer"
 cask "rectangle"
 # Menu bar dashboard for GitHub repository health
 cask "repobar"
-# Review the changes of a coding agent in Rex
-cask "rednafi/rexdiff/rexdiff"
+# Plugin for AWS CLI to start and end sessions that connect to managed instances
+cask "session-manager-plugin"
 # Team communication and collaboration software
 cask "slack"
 # Pluggable Terraform linter
