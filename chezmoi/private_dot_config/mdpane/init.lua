@@ -4,6 +4,7 @@
 --
 --   Space         tick or untick the checkbox on this line, and save
 --   double-click  the same, with the mouse
+--   Cmd-C/X/V/A/Z copy, cut, paste, select all, undo (system clipboard)
 --   > Jim: ...    an answer: saving a file in ~/nroc-scripts/out/ with a new
 --                 one types it into the Rex pane labelled "supervisor"
 
@@ -60,6 +61,20 @@ timer:start(1500, 1500, vim.schedule_wrap(function()
         vim.cmd("silent! checktime")
     end
 end))
+
+-- Mac keys -------------------------------------------------------------------
+-- Rex hands Cmd-keys to Neovim as <D-…>. Unmapped, Neovim drops the Cmd and
+-- runs the bare key: Cmd-C on a mouse selection became `c` and deleted it.
+local map = vim.keymap.set
+map("x", "<D-c>", '"+y', { desc = "Copy" })
+map("x", "<D-x>", '"+d', { desc = "Cut" })
+map({ "n", "x" }, "<D-v>", '"+P', { desc = "Paste" })
+map({ "i", "c" }, "<D-v>", "<C-r>+", { desc = "Paste" })
+map({ "n", "x" }, "<D-a>", "ggVG", { desc = "Select all" })
+map({ "n", "x" }, "<D-z>", "<Cmd>undo<CR>", { desc = "Undo" })
+map("i", "<D-z>", "<C-o>u", { desc = "Undo" })
+map({ "n", "o" }, "<D-c>", "<Nop>")
+map({ "n", "o" }, "<D-x>", "<Nop>")
 
 -- Checkboxes -----------------------------------------------------------------
 
