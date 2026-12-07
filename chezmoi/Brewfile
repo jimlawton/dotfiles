@@ -620,6 +620,8 @@ cask "handbrake-app"
 cask "iterm2"
 # Keyboard customiser
 cask "karabiner-elements"
+# Audio tagger focusing on efficiency
+cask "kid3"
 # Desktop app for monitoring coding agent sessions (includes the CLI)
 cask "illegalstudio/tap/lazyagent", trusted: true
 # Clipboard manager
