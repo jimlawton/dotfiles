@@ -37,12 +37,22 @@ adapting.
 A stack is a chain of branches, each based on the one below it and each with
 its own PR, so every diff shows only its own layer. One subtask per layer.
 
-**The test is dependency, not preference: does this branch need code that is
-not on `main` yet?** If it does, it has to sit on the branch that carries
-that code, and that makes it a layer in a stack. If everything it needs is
-already merged, it goes straight on `main`. The base is how the decision is
-expressed, not how it is made — so work out the dependency first and the
-base follows.
+**Two tests, either one makes it a layer:**
+
+1. **Dependency:** does this branch need code that is not on `main` yet?
+2. **Shared files:** does it change a file that another open PR also
+   changes? Check with `gh pr list --json number,files` (or `gh pr diff
+   --name-only`) against the branch's own file list.
+
+If either holds, it sits on that PR's branch, in the order they will merge.
+If neither does, it goes straight on `main`.
+
+The second test exists because `main` requires no branch to be up to date
+before merging, so two PRs green apart can break `main` together. On
+2026-12-10 three did: #812 against #808 and #798, and #815 against #797 (two
+module-level `ADDRESS` names that git merged without a conflict). Stacked,
+each PR's CI runs on everything below it and goes red at push time, not
+after a rehearsal (Jim, 2026-12-10).
 
 In a phase, each subtask usually builds on the one before, so they stack.
 Work that touches something else entirely — a recipe, a checker, CI — is
