@@ -21,8 +21,6 @@ brew "age"
 brew "xz"
 # Collection of portable C++ source libraries
 brew "boost"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3", link: true
 # Library for command-line editing
 brew "readline"
 # Formatter/translator for text files to numerous formats
@@ -279,6 +277,8 @@ brew "just"
 brew "lazygit"
 # Image processing and image analysis library
 brew "leptonica"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3", link: true
 # Sophisticated file transfer program
 brew "lftp"
 # Convert pixel information into colored ASCII art
@@ -540,7 +540,7 @@ cask "betterdisplay"
 # Compare files and folders
 cask "beyond-compare"
 # Open source desktop password manager with encrypted vault and autofilling
-cask "bitwarden"
+cask "bitwarden", args: { no_binaries: true }
 # Open source, extensible AI agent that goes beyond code suggestions
 cask "block-goose"
 # Web browser focusing on privacy
