@@ -76,8 +76,6 @@ brew "bash"
 brew "bash-completion"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
-# Secure and free password manager for all of your devices
-brew "bitwarden-cli"
 # Python code formatter
 brew "black"
 # Open source, extensible AI agent that goes beyond code suggestions
@@ -568,8 +566,6 @@ cask "azure-cli"
 cask "bartender"
 # Compare files and folders
 cask "beyond-compare"
-# Open source desktop password manager with encrypted vault and autofilling
-cask "bitwarden", args: { no_binaries: true }
 # Open source, extensible AI agent that goes beyond code suggestions
 cask "block-goose"
 # Web browser focusing on privacy
