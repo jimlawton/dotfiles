@@ -6,6 +6,7 @@ tap "entwining/tap"
 tap "fluxcd/tap"
 tap "grafana/grafana"
 tap "illegalstudio/tap"
+tap "kamillobinski/thock"
 tap "kbrdn1/tap"
 tap "kitlangton/tap"
 tap "messense/macos-cross-toolchains"
@@ -684,6 +685,8 @@ cask "slack"
 cask "terminal-browser"
 # Pluggable Terraform linter
 cask "terraform-linters/tap/tflint", trusted: true
+# Thock your mac keyboard
+cask "kamillobinski/thock/thock", trusted: true
 # Virtual machines UI using QEMU
 cask "utm"
 # Multimedia player
