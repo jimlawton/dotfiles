@@ -3,6 +3,7 @@ tap "cemcatik/tap"
 tap "entwining/tap"
 tap "github/gh", trusted: true
 tap "illegalstudio/tap"
+tap "kamillobinski/thock"
 tap "kbrdn1/tap"
 tap "kitlangton/tap"
 tap "modem-dev/tap"
@@ -663,6 +664,8 @@ cask "repobar"
 cask "rednafi/rexdiff/rexdiff"
 # Team communication and collaboration software
 cask "slack"
+# Thock your mac keyboard
+cask "kamillobinski/thock/thock", trusted: true
 # Open-source BitTorrent client
 cask "transmission"
 # Virtual machines UI using QEMU
